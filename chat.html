@@ -1,0 +1,158 @@
+<html>
+<head>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.container {
+  width: 700px;
+  height: 410px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Card style */
+.skill-card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(10, 67, 240, 0.3);
+  color: rgb(246, 248, 249);
+  transition: transform 0.3s;
+}
+.skill-card:last-child {
+  grid-column: span 2;
+  justify-self: center;
+  row-gap: 0px;
+  width: 50%;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Title */
+.skill-title {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Bar background */
+.bar {
+  width: 80%;
+  height:25px;
+  background: #334155;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 25px;
+  margin-left: 0%;   /* tweak this */
+}
+
+/* Progress bar */
+.progress {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00ffd5, #0596f0);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  transition: width 1.5s ease-in-out;
+}
+
+/* Percentage text */
+.percent {
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="skill-card">
+    <div class="skill-title">Web Development</div>
+    <div class="bar">
+      <div class="progress" data-percent="80">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">UI/UX Design</div>
+    <div class="bar">
+      <div class="progress" data-percent="70">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">Project Management</div>
+    <div class="bar">
+      <div class="progress" data-percent="60">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">Data Analysis</div>
+    <div class="bar">
+      <div class="progress" data-percent="65">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">Backend (Node.js)</div>
+    <div class="bar">
+      <div class="progress" data-percent="75">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const bars = document.querySelectorAll('.progress');
+
+bars.forEach(bar => {
+  const percent = bar.getAttribute('data-percent');
+  const text = bar.querySelector('.percent');
+
+  // Animate bar fill
+  setTimeout(() => {
+    bar.style.width = percent + "%";
+    text.style.opacity = 1;
+  }, 200);
+
+  // Animate number counting
+  let count = 0;
+  const interval = setInterval(() => {
+    if (count >= percent) {
+      clearInterval(interval);
+    } else {
+      count++;
+      text.textContent = count + "%";
+    }
+  }, 20);
+});
+</script>
+
+</body>
+</html>

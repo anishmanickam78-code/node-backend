@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="skill.css">
+</head>
+
+<body>
+
+<!-- 🔥 TOP IMAGE SECTION -->
+<div class="hero"></div>
+
+<!-- 🔥 SKILLS SECTION -->
+<div class="container">
+
+  <div class="skill-card">
+    <div class="skill-title">Web Development</div>
+    <div class="bar">
+      <div class="progress" data-percent="80">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">UI/UX Design</div>
+    <div class="bar">
+      <div class="progress" data-percent="70">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">Project Management</div>
+    <div class="bar">
+      <div class="progress" data-percent="60">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">Data Analysis</div>
+    <div class="bar">
+      <div class="progress" data-percent="65">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-title">Backend (Node.js)</div>
+    <div class="bar">
+      <div class="progress" data-percent="75">
+        <span class="percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const bars = document.querySelectorAll('.progress');
+
+bars.forEach(bar => {
+  const percent = bar.getAttribute('data-percent');
+  const text = bar.querySelector('.percent');
+
+  setTimeout(() => {
+    bar.style.width = percent + "%";
+    text.style.opacity = 1;
+  }, 200);
+
+  let count = 0;
+  const interval = setInterval(() => {
+    if (count >= percent) {
+      clearInterval(interval);
+    } else {
+      count++;
+      text.textContent = count + "%";
+    }
+  }, 20);
+});
+</script>
+
+</body>
+</html>
